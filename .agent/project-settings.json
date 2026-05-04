@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "investigator": {
+    "projectDescriptionFile": ".agent/project-description.md",
+    "contextCollection": {
+      "includeExtensions": [".ts", ".tsx", ".js", ".jsx", ".json", ".md"],
+      "excludeDirectories": [".git", ".agent", "node_modules", "dist", "coverage", ".turbo"],
+      "alwaysIncludeFiles": ["README.md", "package.json"],
+      "maxFiles": 6,
+      "maxFileChars": 1800,
+      "maxTotalChars": 7200,
+      "maxCandidateFiles": 200
+    },
+    "autoFixability": {
+      "minimumScore": 72,
+      "minimumMetricScore": 55,
+      "blockingMetrics": ["dependencyConfidence", "blastRadiusConfidence", "humanDecisionIndependence"],
+      "riskyPathPatterns": ["src/index.ts", "src/server", "auth", "billing", "payment", "migration"],
+      "humanReviewLabels": ["needs-product-decision", "breaking-change", "security-sensitive"],
+      "weights": {
+        "acceptanceCriteriaCoverage": 0.2,
+        "reproductionClarity": 0.1,
+        "codeContextCoverage": 0.15,
+        "changeLocality": 0.1,
+        "dependencyConfidence": 0.15,
+        "testability": 0.1,
+        "blastRadiusConfidence": 0.1,
+        "humanDecisionIndependence": 0.1
+      }
+    },
+    "bypass": {
+      "enabled": true,
+      "triggerPhrases": [
+        "!bypass-investigation",
+        "please ignore investigation",
+        "skip investigation"
+      ]
+    }
+  },
+  "planner": {
+    "notes": [
+      "Keep human-readable and machine-readable plans aligned.",
+      "Highlight assumptions inherited from investigation."
+    ]
+  },
+  "implementer": {
+    "notes": [
+      "Prefer small, reversible changes.",
+      "Expand tests before changing risky files."
+    ]
+  }
+}

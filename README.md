@@ -13,4 +13,3 @@ This repository contains both frontend and backend projects.
 1. cd backend
 2. npm install
 3. npm run dev
-
